@@ -299,7 +299,7 @@ V.home = () => {
   $('#view').innerHTML = `
   <h1>${p.contact.name ? 'Hi, ' + esc(p.contact.name.split(' ')[0]) : 'Welcome'}</h1>
   <div class="muted">${sep != null ? `<b class="num">${sep}</b> days to separation${sb ? ` · SkillBridge window opens ${fmtDate(sb)}` : ''}` : '<a href="#/profile">Set up your profile</a> to unlock scoring and résumés.'}</div>
-  ${!p.contact.name ? `<div class="note">Start in <b>More → Profile</b>: add your background and the résumé bullets you've verified. Everything stays on this phone.</div>` : ''}
+  ${!p.contact.name ? `<div class="note">Start by loading your profile: tap <b>Paste setup code</b> (from Claude), or fill it in under More → Profile. Everything stays on this phone.</div><div class="btns"><button class="btn pri" data-act="setupcode">Paste setup code</button></div>` : ''}
   <div class="kpis">
     <a class="kpi" href="#/ready"><div class="l">Awaiting approval</div><div class="v num">${q.length}</div><div class="s">ready for you</div></a>
     <a class="kpi" href="#/apps"><div class="l">Applied</div><div class="v num">${sent.length}</div><div class="s">${resp.length} responded</div></a>
@@ -408,7 +408,7 @@ V.scoring = () => {
 V.backup = () => {
   const size = new Blob([JSON.stringify(D)]).size;
   $('#view').innerHTML = `<div class="card"><h2>Backup</h2><div class="muted small">${D.jobs.length} jobs · ${D.apps.length} applications · ${(size / 1024).toFixed(0)} KB on this phone</div>
-  <div class="btns"><button class="btn pri" data-act="backup">Save backup</button><button class="btn" data-act="restore">Restore</button></div><div class="dim small">"Save backup" opens the share sheet — save it to Files or AirDrop it to yourself.</div></div>
+  <div class="btns"><button class="btn pri" data-act="backup">Save backup</button><button class="btn" data-act="restore">Restore</button><button class="btn" data-act="setupcode">Paste setup code</button></div><div class="dim small">"Save backup" opens the share sheet — save it to Files or AirDrop it to yourself.</div></div>
   <div class="card"><h2 style="color:var(--bad)">Erase everything</h2><div class="muted small">Deletes all jobs, applications, notes and your profile from this phone.</div><div class="btns"><button class="btn danger" data-act="wipe">Erase all data…</button></div></div>`;
 };
 
@@ -477,6 +477,14 @@ const A = {
   addco: () => modal('Add company', `${fld('name', 'Company', 'required')}<label class="f">Job board<select class="in" name="ats"><option value="">None — just a link</option><option value="greenhouse">Greenhouse</option><option value="lever">Lever</option></select></label>${fld('slug', 'Board name (from its URL)', 'placeholder="e.g. andurilindustries"')}${fld('url', 'Careers link', 'type="url"')}<div class="dim small">The board name is in the job link: job-boards.greenhouse.io/<b>name</b>/… or jobs.lever.co/<b>name</b>/…</div>`,
     d => { D.companies.unshift({ id: uid(), name: d.name, ats: d.ats || null, slug: d.slug || null, url: d.url }); save(); route(); }, 'Add'),
   search: () => searchAll(),
+  setupcode: () => modal('Paste your setup code', ta('code', 'Paste the setup code from Claude (it starts with eyJ). Pasting the whole message is fine.', 'rows="6" required'), d => {
+    // The code may arrive wrapped across lines and surrounded by other words: try the longest run of tokens that decodes.
+    const tok = d.code.split(/\s+/).filter(Boolean), i0 = tok.findIndex(t => /eyJ[\w\-+/=%]{20,}/.test(t));
+    if (i0 < 0) { toast('No setup code found in that text', 'err'); return false; }
+    tok[i0] = tok[i0].slice(tok[i0].indexOf('eyJ'));
+    for (let n = tok.length - i0; n >= 1; n--) { const c = tok.slice(i0, i0 + n).join('').replace(/[^\w\-+/=%]+$/, '');
+      try { JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g, '+').replace(/_/g, '/'))))); importSetup(c); toast('Your profile is set up', 'ok'); go('home'); route(); return; } catch { } }
+    toast('That code is damaged — copy it again', 'err'); return false; }, 'Import'),
   undismiss: () => { D.jobs.forEach(j => j.dismissed = false); save(); route(); },
   addbullet: () => { collectProfile(); D.profile.experience[0].bullets.push({ text: 'New bullet — edit me', verified: false }); save(); V.profile(); },
   importres: () => modal('Paste your résumé', ta('text', 'Bullet lines (•, -, *) come in as unverified bullets. Tick the accurate ones.', 'rows="12" required'), d => {
@@ -525,15 +533,18 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.dataset.w) $(`[data-wv="${e.target.dataset.w}"]`).textContent = e.target.value; });
 
 /* ---------------- one-time private setup link: #setup=<base64 json> (never sent to any server) ---------------- */
-function applySetup() {
-  const m = location.hash.match(/^#setup=([\w\-+/=%]+)/); if (!m) return;
-  try {
-    const s = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]).replace(/-/g, '+').replace(/_/g, '/')))));
+function importSetup(code) {
+    const s = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(code).replace(/-/g, '+').replace(/_/g, '/')))));
+    if (!s.profile && !s.apps) throw new Error('Not a setup code');
     if (s.profile) D.profile = { ...structuredClone(BLANK_PROFILE), ...s.profile };
     (s.apps || []).forEach(a => { if (!findApp(a.company, a.position)) addApp(a, a.evidence || 'Imported from setup'); });
     (s.jobs || []).forEach(j => { if (!findJob(j.company, j.title, j.url)) addJob(j); });
-    rescoreAll(); saveNow(); toast('Your profile is set up', 'ok');
-  } catch (e) { toast('Setup link was damaged — set up your profile under More', 'err'); }
+    rescoreAll(); saveNow();
+}
+function applySetup() {
+  const m = location.hash.match(/^#setup=([\w\-+/=%]+)/); if (!m) return;
+  try { importSetup(m[1]); toast('Your profile is set up', 'ok'); }
+  catch { toast('Setup link was damaged — use Paste setup code instead', 'err'); }
   history.replaceState(null, '', location.pathname + '#/home');
 }
 
