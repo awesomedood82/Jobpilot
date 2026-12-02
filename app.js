@@ -129,7 +129,7 @@ function scoreJob(j) {
   R.certifications = !creq.length && !cpref.length ? 'No certifications required.' : (creq.length ? `Required: ${creq.join(', ')}. ` : '') + (cpref.length ? `Preferred only: ${cpref.join(', ')}.` : '');
   creq.forEach(c => gaps.push('Certification required: ' + c));
   const cl = (p.clearance.level || '').toLowerCase();
-  if (/ts\/sci|top secret|\bts\b/.test(low)) { const need = /ts\/sci|top secret|\bts\b/.test(req) || !req; F.clearance = cl.includes('top') || cl.includes('ts') ? 1 : need ? .35 : .8; R.clearance = 'TS/SCI referenced.'; if (need && F.clearance < 1) { gaps.push('TS/SCI appears required'); review.push('Clearance level'); } }
+  if (/ts\/sci|top secret|\bts\b/.test(low)) { const sponsor = /(ability|able|eligib\w*|willing\w*) to (obtain|get)[^\n]{0,40}(ts|top secret)/.test(low); const need = !sponsor && (/ts\/sci|top secret|\bts\b/.test(req) || !req); F.clearance = cl.includes('top') || cl.includes('ts') ? 1 : need ? .35 : .8; R.clearance = sponsor ? 'Top Secret needed but the employer sponsors it ("ability to obtain") — your active Secret helps.' : 'TS/SCI referenced.'; if (need && F.clearance < 1) { gaps.push('TS/SCI appears required'); review.push('Clearance level'); } }
   else if (/\bsecret\b|clearance/.test(low)) { F.clearance = cl ? 1 : .4; R.clearance = cl ? 'Clearance referenced — yours is an advantage.' : 'Clearance required.'; if (cl && !p.clearance.verified) review.push('Confirm your clearance status in Profile'); }
   else { F.clearance = 1; R.clearance = 'No clearance requirement.'; }
   const av = availability(p, j.skillbridge);
