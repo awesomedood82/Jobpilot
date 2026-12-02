@@ -77,21 +77,52 @@ web = [
  ("Penske Logistics", "Military Supply Chain & Logistics Management Trainee", "Houston, TX", "https://my.recruitmilitary.com/job/45366132/Military-Supply-Chain-and-Logistics-Management-Trainee-Warehouse-Penske-Truck-Leasing-Houston-TX", "Full-time management trainee for veterans: freight, dispatch, warehouse operations, continuous improvement. Start after separation.", False),
 ]
 
+
+BLS = {  # U.S. Bureau of Labor Statistics national median annual wage, May 2024
+ "log": ("Logisticians", 80880), "pm": ("Project management specialists", 100750), "ma": ("Management analysts (incl. program analysts)", 101190),
+ "ops": ("General and operations managers", 102950), "tsd": ("Transportation, storage & distribution managers", 102010),
+ "buy": ("Buyers and purchasing agents", 75650), "bos": ("Business operations specialists", 80410)}
+PAY_OVERRIDE = {
+ "U.S. Customs and Border Protection (DHS)": "GS-11 in Houston pays $86,123 - $111,966 a year (2026 OPM Houston locality table, steps 1-10). Federal hiring after the internship is not guaranteed.",
+ "General Services Administration (GSA)": "Federal GS pay; the GS grade for the follow-on job isn't listed. Ask the contact which grade conversions are hired at.",
+ "CISA (DHS)": "Federal GS pay; the GS grade for the follow-on job isn't listed. Ask the contact.",
+ "NASA": "No job conversion at the end of this fellowship, so there's no follow-on salary to quote.",
+}
+def cat(t):
+    t = t.lower()
+    if "program analyst" in t or "management & program" in t or "business analyst" in t or "consultant" in t: return "ma"
+    if "project" in t or "program manager" in t or "program management" in t: return "pm"
+    if "procure" in t or "buyer" in t or "sourcing" in t or "purchas" in t: return "buy"
+    if "logistic" in t or "supply chain" in t or "traffic" in t or "freight" in t: return "log"
+    if "operations manager" in t or "general manager" in t or "manager in training" in t or "management trainee" in t: return "ops"
+    if "business operations" in t or "operations" in t or "coordinator" in t: return "bos"
+    return None
+def pay_text(o, t, sb=True):
+    lines = ["PAY"]
+    if sb: lines.append("During SkillBridge: you keep your full military pay and benefits; the company pays you nothing.")
+    if o in PAY_OVERRIDE: lines.append("After you're hired: " + PAY_OVERRIDE[o])
+    else:
+        c = cat(t)
+        if c:
+            n, v = BLS[c]; lines.append(f"After you're hired: no salary is listed in the listing I found. Typical pay for {n}: about ${v:,}/yr (U.S. median, BLS May 2024). Ask the contact for the real range.")
+        else: lines.append("After you're hired: no salary is listed in the listing I found, and I don't have a reliable typical figure for this role. Ask the contact.")
+    return "\n".join(lines)
+
 def item(o, t, loc, dur, deliv, email, what, notes):
-    d = [f"About the role\n{what}", f"Program length: {dur or 'not listed'}. Format: {DELIV.get(deliv, '')}."]
+    d = [pay_text(o, t), f"About the role\n{what}", f"Program length: {dur or 'not listed'}. Format: {DELIV.get(deliv, '')}."]
     if email:
         d.append(f"How to apply: email the program contact at {email} (from the official DoD SkillBridge directory).")
     if notes:
         d.append(f"Note: {notes}")
     d.append("Source: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved.")
     return {"company": o, "title": t, "location": loc, "url": SB + "#" + (o + " " + t).replace(" ", "-")[:80], "skillbridge": True, "sbAuth": True, "sbDuration": dur,
-            "remote": deliv == 2, "contact": email, "source": "directory", "description": "\n".join(d)}
+            "remote": deliv == 2, "contact": email, "source": "directory", "dirKey": o + "|" + t, "description": "\n\n".join(d)}
 
 items = [item(*r) for r in official]
 for o, t, loc, url, what, sb in web:
     items.append({"company": o, "title": t, "location": loc, "url": url, "skillbridge": sb, "sbAuth": None,
-                  "remote": loc.lower().startswith("remote"), "source": "web",
-                  "description": f"About the role\n{what}\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."})
-out = {"version": "2026-12-02a", "count": len(items), "items": items}
+                  "remote": loc.lower().startswith("remote"), "source": "web", "dirKey": o + "|" + t,
+                  "description": pay_text(o, t, sb) + f"\n\nAbout the role\n{what}\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."})
+out = {"version": "2026-12-02b", "count": len(items), "items": items}
 json.dump(out, open("directory.json", "w"), ensure_ascii=False, indent=0)
 print(len(items))

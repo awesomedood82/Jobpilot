@@ -572,9 +572,11 @@ async function syncDirectory(force) {
   try {
     const r = await fetch('directory.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
     const d = await r.json(); if (!force && D.settings.dirVersion === d.version) return;
-    let n = 0; for (const j of d.items) if (!findJob(j.company, j.title, j.url)) { addJob(j); n++; }
+    let n = 0, u = 0; for (const j of d.items) { const ex = findJob(j.company, j.title, j.url);
+      if (!ex) { addJob(j); n++; }
+      else if (/directory|web/.test(ex.source || '') && ex.description !== j.description) { const [lo, hi] = parseSalary(j.description); Object.assign(ex, j, { id: ex.id, dismissed: ex.dismissed, added: ex.added, salary_min: lo, salary_max: hi }); ex.sc = scoreJob(ex); u++; } }
     D.settings.dirVersion = d.version; saveNow();
-    if (n || force) { toast(`${n} new SkillBridge & fellowship listing${n === 1 ? '' : 's'} added`, 'ok'); route(); }
+    if (n || u || force) { toast(`${n} new listing${n === 1 ? '' : 's'}` + (u ? ` · ${u} updated with pay info` : ''), 'ok'); route(); }
   } catch (e) { if (force) toast('Could not load the opportunity list (' + e.message + ')', 'err'); }
 }
 

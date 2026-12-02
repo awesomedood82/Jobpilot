@@ -1,5 +1,5 @@
 {
-"version": "2026-12-02a",
+"version": "2026-12-02b",
 "count": 65,
 "items": [
 {
@@ -13,7 +13,8 @@
 "remote": true,
 "contact": "skillbridge@kvg.com",
 "source": "directory",
-"description": "About the role\nGlobal mission-support contractor for DoD. Openings for transportation/logistics specialists and managers, and operations specialists/managers with expeditionary experience.\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at skillbridge@kvg.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "KVG LLC|Transportation / Logistics Specialist or Manager; Operations Specialist/Manager",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nGlobal mission-support contractor for DoD. Openings for transportation/logistics specialists and managers, and operations specialists/managers with expeditionary experience.\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at skillbridge@kvg.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "General Services Administration (GSA)",
@@ -26,7 +27,8 @@
 "remote": true,
 "contact": "jennifer.nelson@gsa.gov",
 "source": "directory",
-"description": "About the role\nPlan and coordinate movement of critical freight supporting military operations: modal selection, regulatory compliance, in-transit visibility. Federal supply-chain career path.\nProgram length: 31 - 60 days. Format: Remote/virtual.\nHow to apply: email the program contact at jennifer.nelson@gsa.gov (from the official DoD SkillBridge directory).\nNote: No prior traffic-management experience required; logistics/warehouse backgrounds preferred.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "General Services Administration (GSA)|Traffic Management Specialist (GS-2130)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: Federal GS pay; the GS grade for the follow-on job isn't listed. Ask the contact which grade conversions are hired at.\n\nAbout the role\nPlan and coordinate movement of critical freight supporting military operations: modal selection, regulatory compliance, in-transit visibility. Federal supply-chain career path.\n\nProgram length: 31 - 60 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at jennifer.nelson@gsa.gov (from the official DoD SkillBridge directory).\n\nNote: No prior traffic-management experience required; logistics/warehouse backgrounds preferred.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "U.S. Customs and Border Protection (DHS)",
@@ -39,7 +41,8 @@
 "remote": false,
 "contact": "jeffrey.r.jack@cbp.dhs.gov",
 "source": "directory",
-"description": "About the role\nProgram analyst in CBP's Mission Readiness Directorate / Office of Trade. Opportunity is outside USAJOBS and only open to SkillBridge participants.\nProgram length: 151 - 180 days. Format: In-person.\nHow to apply: email the program contact at jeffrey.r.jack@cbp.dhs.gov (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "U.S. Customs and Border Protection (DHS)|Management & Program Analyst (GS-11)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: GS-11 in Houston pays $86,123 - $111,966 a year (2026 OPM Houston locality table, steps 1-10). Federal hiring after the internship is not guaranteed.\n\nAbout the role\nProgram analyst in CBP's Mission Readiness Directorate / Office of Trade. Opportunity is outside USAJOBS and only open to SkillBridge participants.\n\nProgram length: 151 - 180 days. Format: In-person.\n\nHow to apply: email the program contact at jeffrey.r.jack@cbp.dhs.gov (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Samsung Electronics America",
@@ -52,7 +55,8 @@
 "remote": false,
 "contact": "l.conrad@sea.samsung.com",
 "source": "directory",
-"description": "About the role\nRotations: Supply Chain Management (2 months) supporting CPFR planning/forecasting with key customers and analyzing weekly purchase/sales data; Retail Operations; Business Management.\nProgram length: not listed. Format: In-person.\nHow to apply: email the program contact at l.conrad@sea.samsung.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Samsung Electronics America|Samsung SkillBridge Rotational Program (Supply Chain, Retail Ops, Business Mgmt)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nRotations: Supply Chain Management (2 months) supporting CPFR planning/forecasting with key customers and analyzing weekly purchase/sales data; Retail Operations; Business Management.\n\nProgram length: not listed. Format: In-person.\n\nHow to apply: email the program contact at l.conrad@sea.samsung.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "NFI",
@@ -65,7 +69,8 @@
 "remote": false,
 "contact": "pedro.urbina@nfiindustries.com",
 "source": "directory",
-"description": "About the role\nDirect a dedicated-fleet operation: load planning, driver coordination, service-issue communication with customers, support to the project manager.\nProgram length: 91 - 120 days. Format: In-person.\nHow to apply: email the program contact at pedro.urbina@nfiindustries.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "NFI|Logistics Coordinator Program",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nDirect a dedicated-fleet operation: load planning, driver coordination, service-issue communication with customers, support to the project manager.\n\nProgram length: 91 - 120 days. Format: In-person.\n\nHow to apply: email the program contact at pedro.urbina@nfiindustries.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "TEKsystems",
@@ -78,7 +83,8 @@
 "remote": true,
 "contact": "ssearcy@teksystems.com",
 "source": "directory",
-"description": "About the role\nFully remote. Coordinate engagement requirements for consultant teams, order and track equipment/supplies, coordinate events, meetings and travel logistics.\nProgram length: 91 - 120 days. Format: Remote/virtual.\nHow to apply: email the program contact at ssearcy@teksystems.com (from the official DoD SkillBridge directory).\nNote: Aligned to military logistics roles.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "TEKsystems|Global Logistics Coordinator",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nFully remote. Coordinate engagement requirements for consultant teams, order and track equipment/supplies, coordinate events, meetings and travel logistics.\n\nProgram length: 91 - 120 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at ssearcy@teksystems.com (from the official DoD SkillBridge directory).\n\nNote: Aligned to military logistics roles.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Sierra Nevada Corporation",
@@ -91,7 +97,8 @@
 "remote": false,
 "contact": "militaryrecruiting@sncorp.com",
 "source": "directory",
-"description": "About the role\nDefense contractor. Trained to lead and coordinate programmatic elements of assigned projects against cost, schedule, technical and quality requirements.\nProgram length: 91 - 120 days. Format: In-person.\nHow to apply: email the program contact at militaryrecruiting@sncorp.com (from the official DoD SkillBridge directory).\nNote: Located in Nevada, near you now.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Sierra Nevada Corporation|Project / Program Manager Fellow",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nDefense contractor. Trained to lead and coordinate programmatic elements of assigned projects against cost, schedule, technical and quality requirements.\n\nProgram length: 91 - 120 days. Format: In-person.\n\nHow to apply: email the program contact at militaryrecruiting@sncorp.com (from the official DoD SkillBridge directory).\n\nNote: Located in Nevada, near you now.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Wesco",
@@ -104,7 +111,8 @@
 "remote": false,
 "contact": "mike.hendel@wescodist.com",
 "source": "directory",
-"description": "About the role\nIntensive supply-chain management trainee program: order fulfillment and shipping, receiving, working capital, inventory and quality management.\nProgram length: 151 - 180 days. Format: In-person.\nHow to apply: email the program contact at mike.hendel@wescodist.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Wesco|Operations Manager - Management Trainee",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for General and operations managers: about $102,950/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nIntensive supply-chain management trainee program: order fulfillment and shipping, receiving, working capital, inventory and quality management.\n\nProgram length: 151 - 180 days. Format: In-person.\n\nHow to apply: email the program contact at mike.hendel@wescodist.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "DHL Supply Chain",
@@ -117,7 +125,8 @@
 "remote": false,
 "contact": "skillbridge@dhl.com",
 "source": "directory",
-"description": "About the role\nMilitary internships preparing you for a career in supply-chain operations with the world's largest logistics provider.\nProgram length: not listed. Format: In-person.\nHow to apply: email the program contact at skillbridge@dhl.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "DHL Supply Chain|DHL Supply Chain Military Internship",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nMilitary internships preparing you for a career in supply-chain operations with the world's largest logistics provider.\n\nProgram length: not listed. Format: In-person.\n\nHow to apply: email the program contact at skillbridge@dhl.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Charles Stark Draper Laboratory",
@@ -130,7 +139,8 @@
 "remote": true,
 "contact": "mdubois@draper.com",
 "source": "directory",
-"description": "About the role\nInternships across operations, production control, supply chain, logistics, program management, contracts, property and purchasing.\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at mdubois@draper.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Charles Stark Draper Laboratory|SkillBridge Internship: Operations, Supply Chain, Logistics, Program Mgmt",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nInternships across operations, production control, supply chain, logistics, program management, contracts, property and purchasing.\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at mdubois@draper.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Synectic Solutions",
@@ -143,7 +153,8 @@
 "remote": true,
 "contact": "ivy.fiore@synecsolu.com",
 "source": "directory",
-"description": "About the role\nDefense support contractor. Collect and analyze logistics, maintenance and acquisition data; program management, management analyst and operations manager tracks.\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at ivy.fiore@synecsolu.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Synectic Solutions|Program Manager / Logistics Analyst / Operations Manager",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nDefense support contractor. Collect and analyze logistics, maintenance and acquisition data; program management, management analyst and operations manager tracks.\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at ivy.fiore@synecsolu.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Tyto Athene",
@@ -156,7 +167,8 @@
 "remote": true,
 "contact": "skillbridge@gotyto.com",
 "source": "directory",
-"description": "About the role\nDefense contractor supporting USSF Space Systems Command: acquisition program management, logistics analyst and engineering roles.\nProgram length: 61 - 90 days. Format: Remote/virtual.\nHow to apply: email the program contact at skillbridge@gotyto.com (from the official DoD SkillBridge directory).\nNote: Active Secret preferred, which you have.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Tyto Athene|Acquisition Program Management / Logistics Analyst (Quantum Sky)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nDefense contractor supporting USSF Space Systems Command: acquisition program management, logistics analyst and engineering roles.\n\nProgram length: 61 - 90 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at skillbridge@gotyto.com (from the official DoD SkillBridge directory).\n\nNote: Active Secret preferred, which you have.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "KBR (Trinzic)",
@@ -169,7 +181,8 @@
 "remote": true,
 "contact": "SKILLBRIDGE@us.kbr.com",
 "source": "directory",
-"description": "About the role\nProgram and project management internships at KBR, a defense engineering and logistics contractor (37,000 employees).\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at SKILLBRIDGE@us.kbr.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "KBR (Trinzic)|Program Managers / Project Managers",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nProgram and project management internships at KBR, a defense engineering and logistics contractor (37,000 employees).\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at SKILLBRIDGE@us.kbr.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "CACI International",
@@ -182,7 +195,8 @@
 "remote": true,
 "contact": "caci-skillbridge@caci.com",
 "source": "directory",
-"description": "About the role\nDefense/intelligence contractor internships in project/program management and analyst roles.\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at caci-skillbridge@caci.com (from the official DoD SkillBridge directory).\nNote: Must match the skillset in the specific posting.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "CACI International|Project/Program Management or Analyst",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nDefense/intelligence contractor internships in project/program management and analyst roles.\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at caci-skillbridge@caci.com (from the official DoD SkillBridge directory).\n\nNote: Must match the skillset in the specific posting.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Compass Group USA",
@@ -195,7 +209,8 @@
 "remote": true,
 "contact": "military@compass-usa.com",
 "source": "directory",
-"description": "About the role\nSupply-chain management track combining e-instruction and work experience across Compass Group's nationwide operations.\nProgram length: 14-16 weeks. Format: Remote/virtual.\nHow to apply: email the program contact at military@compass-usa.com (from the official DoD SkillBridge directory).\nNote: Also offers Project Manager, Business Data Analyst and Facilities Manager tracks.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Compass Group USA|Supply Chain Manager",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nSupply-chain management track combining e-instruction and work experience across Compass Group's nationwide operations.\n\nProgram length: 14-16 weeks. Format: Remote/virtual.\n\nHow to apply: email the program contact at military@compass-usa.com (from the official DoD SkillBridge directory).\n\nNote: Also offers Project Manager, Business Data Analyst and Facilities Manager tracks.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Compass Group USA",
@@ -208,7 +223,8 @@
 "remote": true,
 "contact": "military@compass-usa.com",
 "source": "directory",
-"description": "About the role\nPlan, direct and coordinate project activities to meet objectives.\nProgram length: 14-16 weeks. Format: Remote/virtual.\nHow to apply: email the program contact at military@compass-usa.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Compass Group USA|Project Manager",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nPlan, direct and coordinate project activities to meet objectives.\n\nProgram length: 14-16 weeks. Format: Remote/virtual.\n\nHow to apply: email the program contact at military@compass-usa.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Cushman & Wakefield",
@@ -221,7 +237,8 @@
 "remote": true,
 "contact": "",
 "source": "directory",
-"description": "About the role\nCommercial real estate services. Tracks include operations manager, project manager, facilities manager and business analyst.\nProgram length: not listed. Format: Remote/virtual.\nNote: Apply via the survey on Cushman & Wakefield's SkillBridge site. Your facility-manager experience fits.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Cushman & Wakefield|Operations Manager / Project Manager / Facilities Manager / Business Analyst",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Management analysts (incl. program analysts): about $101,190/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nCommercial real estate services. Tracks include operations manager, project manager, facilities manager and business analyst.\n\nProgram length: not listed. Format: Remote/virtual.\n\nNote: Apply via the survey on Cushman & Wakefield's SkillBridge site. Your facility-manager experience fits.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "JLL Americas",
@@ -234,7 +251,8 @@
 "remote": true,
 "contact": "skillbridge@jll.com",
 "source": "directory",
-"description": "About the role\nSix-month internships nationwide; operations management track (ops coordinator, work-order coordinator, operations management).\nProgram length: 6 months. Format: Remote/virtual.\nHow to apply: email the program contact at skillbridge@jll.com (from the official DoD SkillBridge directory).\nNote: Facility-management background is a plus.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "JLL Americas|Operations Management (Ops Coordinator / Work Order Coordinator)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nSix-month internships nationwide; operations management track (ops coordinator, work-order coordinator, operations management).\n\nProgram length: 6 months. Format: Remote/virtual.\n\nHow to apply: email the program contact at skillbridge@jll.com (from the official DoD SkillBridge directory).\n\nNote: Facility-management background is a plus.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "The MKG Group",
@@ -247,7 +265,8 @@
 "remote": true,
 "contact": "sstewart@themkggroup.com",
 "source": "directory",
-"description": "About the role\nProcess-improvement project management for supply chain and production at manufacturing facilities (defense, nuclear, lumber, apparel).\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at sstewart@themkggroup.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "The MKG Group|Project Management - Supply Chain & Production",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nProcess-improvement project management for supply chain and production at manufacturing facilities (defense, nuclear, lumber, apparel).\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at sstewart@themkggroup.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "MPC Holding (Ti22)",
@@ -260,7 +279,8 @@
 "remote": true,
 "contact": "eli.smith@mpch.com",
 "source": "directory",
-"description": "About the role\nManage operational components: logistics, physical security, inventory management, with potential full-time conversion.\nProgram length: 151 - 180 days. Format: Remote/virtual.\nHow to apply: email the program contact at eli.smith@mpch.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "MPC Holding (Ti22)|Business Operations Specialist",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nManage operational components: logistics, physical security, inventory management, with potential full-time conversion.\n\nProgram length: 151 - 180 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at eli.smith@mpch.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Harris Management Solutions (New Horizons)",
@@ -273,7 +293,8 @@
 "remote": false,
 "contact": "TjHarris@CalltheColonel.com",
 "source": "directory",
-"description": "About the role\nThird-party logistics warehousing: ensure goods ship and deliver on schedule; manage and coordinate logistics.\nProgram length: 91 - 120 days. Format: In-person.\nHow to apply: email the program contact at TjHarris@CalltheColonel.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Harris Management Solutions (New Horizons)|3PL Logistics Coordinator / Supervisor",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nThird-party logistics warehousing: ensure goods ship and deliver on schedule; manage and coordinate logistics.\n\nProgram length: 91 - 120 days. Format: In-person.\n\nHow to apply: email the program contact at TjHarris@CalltheColonel.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "OneWeb Technologies (EACOWT)",
@@ -286,7 +307,8 @@
 "remote": false,
 "contact": "skillbridge@thekyogroup.com",
 "source": "directory",
-"description": "About the role\nReceive, sort and distribute shipments, pick/pack/ship against orders, coordinate equipment shipments, facility control.\nProgram length: 151 - 180 days. Format: In-person.\nHow to apply: email the program contact at skillbridge@thekyogroup.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "OneWeb Technologies (EACOWT)|Logistics and Facility Control Specialist",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nReceive, sort and distribute shipments, pick/pack/ship against orders, coordinate equipment shipments, facility control.\n\nProgram length: 151 - 180 days. Format: In-person.\n\nHow to apply: email the program contact at skillbridge@thekyogroup.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "The Manufacturing Institute",
@@ -299,7 +321,8 @@
 "remote": false,
 "contact": "kbowerman@nam.org",
 "source": "directory",
-"description": "About the role\nManufacturing career training with certifications; graduates go into logistics and supply, warehousing, production supervision and operations leadership.\nProgram length: 31 - 60 days. Format: In-person.\nHow to apply: email the program contact at kbowerman@nam.org (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "The Manufacturing Institute|Heroes MAKE America - Logistics",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nManufacturing career training with certifications; graduates go into logistics and supply, warehousing, production supervision and operations leadership.\n\nProgram length: 31 - 60 days. Format: In-person.\n\nHow to apply: email the program contact at kbowerman@nam.org (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "CHRISTUS Health",
@@ -312,7 +335,8 @@
 "remote": false,
 "contact": "CHSkillBridge@christushealth.org",
 "source": "directory",
-"description": "About the role\nNon-clinical hospital operations internships: supply chain, materials management, logistics, finance.\nProgram length: not listed. Format: In-person.\nHow to apply: email the program contact at CHSkillBridge@christushealth.org (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "CHRISTUS Health|Supply Chain / Materials Management",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nNon-clinical hospital operations internships: supply chain, materials management, logistics, finance.\n\nProgram length: not listed. Format: In-person.\n\nHow to apply: email the program contact at CHSkillBridge@christushealth.org (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Consolidated Nuclear Security (Pantex)",
@@ -325,7 +349,8 @@
 "remote": false,
 "contact": "skillbridge@y12nsc.doe.gov",
 "source": "directory",
-"description": "About the role\nOperates the Pantex Plant for NNSA. Internship areas include contracting, project management, finance and business.\nProgram length: not listed. Format: In-person.\nHow to apply: email the program contact at skillbridge@y12nsc.doe.gov (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Consolidated Nuclear Security (Pantex)|Contracting / Project Management / Business internships",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nOperates the Pantex Plant for NNSA. Internship areas include contracting, project management, finance and business.\n\nProgram length: not listed. Format: In-person.\n\nHow to apply: email the program contact at skillbridge@y12nsc.doe.gov (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Technology Service Corporation",
@@ -338,7 +363,8 @@
 "remote": true,
 "contact": "Summer.Hutchins@tsc.com",
 "source": "directory",
-"description": "About the role\nProcurement support for the Naval Research Laboratory: compliant procurement transactions and source selection with engineers.\nProgram length: 151 - 180 days. Format: Remote/virtual.\nHow to apply: email the program contact at Summer.Hutchins@tsc.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Technology Service Corporation|Procurement Specialist I (Buyer)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Buyers and purchasing agents: about $75,650/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nProcurement support for the Naval Research Laboratory: compliant procurement transactions and source selection with engineers.\n\nProgram length: 151 - 180 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at Summer.Hutchins@tsc.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "GPR Nutrition",
@@ -351,7 +377,8 @@
 "remote": true,
 "contact": "james.peters@gprmfg.com",
 "source": "directory",
-"description": "About the role\nPurchasing, inventory, receiving, order prep, shipping and documentation: learn how materials are sourced and distributed.\nProgram length: 61 - 90 days. Format: Remote/virtual.\nHow to apply: email the program contact at james.peters@gprmfg.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "GPR Nutrition|Procurement and Distribution Assistant",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Buyers and purchasing agents: about $75,650/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nPurchasing, inventory, receiving, order prep, shipping and documentation: learn how materials are sourced and distributed.\n\nProgram length: 61 - 90 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at james.peters@gprmfg.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "M Coach USA",
@@ -364,7 +391,8 @@
 "remote": true,
 "contact": "carmina@ridemcoach.com",
 "source": "directory",
-"description": "About the role\nPlan and execute transportation services, including high-priority DoD contracts and charters.\nProgram length: 151 - 180 days. Format: Remote/virtual.\nHow to apply: email the program contact at carmina@ridemcoach.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "M Coach USA|Dispatch & Operations Coordinator",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nPlan and execute transportation services, including high-priority DoD contracts and charters.\n\nProgram length: 151 - 180 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at carmina@ridemcoach.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Market/Dean",
@@ -377,7 +405,8 @@
 "remote": true,
 "contact": "skillbridge@marketdeanllc.com",
 "source": "directory",
-"description": "About the role\nBusiness operations, contracts and compliance support at a defense-focused 8(a) agency.\nProgram length: 91 - 120 days. Format: Remote/virtual.\nHow to apply: email the program contact at skillbridge@marketdeanllc.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Market/Dean|Business Operations Coordinator",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nBusiness operations, contracts and compliance support at a defense-focused 8(a) agency.\n\nProgram length: 91 - 120 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at skillbridge@marketdeanllc.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Navaide",
@@ -390,7 +419,8 @@
 "remote": true,
 "contact": "mszampruch@navaide.com",
 "source": "directory",
-"description": "About the role\nNavy ERP system training: procure-to-pay and order-to-cash workflows, reconciliation, data analytics, audit readiness.\nProgram length: 61 - 90 days. Format: Remote/virtual.\nHow to apply: email the program contact at mszampruch@navaide.com (from the official DoD SkillBridge directory).\nNote: Closes the ERP gap seen in $100K+ planner roles.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Navaide|Navy ERP Consultant (12-week program)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Management analysts (incl. program analysts): about $101,190/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nNavy ERP system training: procure-to-pay and order-to-cash workflows, reconciliation, data analytics, audit readiness.\n\nProgram length: 61 - 90 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at mszampruch@navaide.com (from the official DoD SkillBridge directory).\n\nNote: Closes the ERP gap seen in $100K+ planner roles.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "CLER Solutions",
@@ -403,7 +433,8 @@
 "remote": true,
 "contact": "training@clersolutions.com",
 "source": "directory",
-"description": "About the role\nManagement consulting: analyze client operations, document processes, ERP implementation and process improvement.\nProgram length: 31 - 60 days. Format: Remote/virtual.\nHow to apply: email the program contact at training@clersolutions.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "CLER Solutions|Business Analyst / Consultant",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Management analysts (incl. program analysts): about $101,190/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nManagement consulting: analyze client operations, document processes, ERP implementation and process improvement.\n\nProgram length: 31 - 60 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at training@clersolutions.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "National Security Technology Accelerator (NSTXL)",
@@ -416,7 +447,8 @@
 "remote": true,
 "contact": "careers@nstxl.org",
 "source": "directory",
-"description": "About the role\nSupport the senior program manager: data analysis, reporting, coordinating project meetings.\nProgram length: 151 - 180 days. Format: Remote/virtual.\nHow to apply: email the program contact at careers@nstxl.org (from the official DoD SkillBridge directory).\nNote: Lists a bachelor's degree as required.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "National Security Technology Accelerator (NSTXL)|Program Analyst",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Management analysts (incl. program analysts): about $101,190/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nSupport the senior program manager: data analysis, reporting, coordinating project meetings.\n\nProgram length: 151 - 180 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at careers@nstxl.org (from the official DoD SkillBridge directory).\n\nNote: Lists a bachelor's degree as required.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "CISA (DHS)",
@@ -429,7 +461,8 @@
 "remote": true,
 "contact": "marc.poblete@cisa.dhs.gov",
 "source": "directory",
-"description": "About the role\nContract administration, budget execution and procurement planning in CISA's Integrated Operations Division.\nProgram length: 151 - 180 days. Format: Remote/virtual.\nHow to apply: email the program contact at marc.poblete@cisa.dhs.gov (from the official DoD SkillBridge directory).\nNote: Requires Secret (you have it) and at least 120 days approved.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "CISA (DHS)|Contract Performance Specialist",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: Federal GS pay; the GS grade for the follow-on job isn't listed. Ask the contact.\n\nAbout the role\nContract administration, budget execution and procurement planning in CISA's Integrated Operations Division.\n\nProgram length: 151 - 180 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at marc.poblete@cisa.dhs.gov (from the official DoD SkillBridge directory).\n\nNote: Requires Secret (you have it) and at least 120 days approved.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "CISA (DHS)",
@@ -442,7 +475,8 @@
 "remote": true,
 "contact": "janine.mason@cisa.dhs.gov",
 "source": "directory",
-"description": "About the role\nShort- and long-range planning and policy development; support sector meetings and working groups.\nProgram length: 121 - 150 days. Format: Remote/virtual.\nHow to apply: email the program contact at janine.mason@cisa.dhs.gov (from the official DoD SkillBridge directory).\nNote: Requires Secret clearance.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "CISA (DHS)|Chemical Security Management & Program Analyst",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: Federal GS pay; the GS grade for the follow-on job isn't listed. Ask the contact.\n\nAbout the role\nShort- and long-range planning and policy development; support sector meetings and working groups.\n\nProgram length: 121 - 150 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at janine.mason@cisa.dhs.gov (from the official DoD SkillBridge directory).\n\nNote: Requires Secret clearance.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "NASA",
@@ -455,7 +489,8 @@
 "remote": true,
 "contact": "agency-servicememberfellowships@mail.nasa.gov",
 "source": "directory",
-"description": "About the role\nWork under senior employees supporting NASA mission operations planning, development and execution.\nProgram length: 91 - 120 days. Format: Remote/virtual.\nHow to apply: email the program contact at agency-servicememberfellowships@mail.nasa.gov (from the official DoD SkillBridge directory).\nNote: No direct conversion; you can apply to positions afterward.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "NASA|Mission Operations Support Fellowship",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: No job conversion at the end of this fellowship, so there's no follow-on salary to quote.\n\nAbout the role\nWork under senior employees supporting NASA mission operations planning, development and execution.\n\nProgram length: 91 - 120 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at agency-servicememberfellowships@mail.nasa.gov (from the official DoD SkillBridge directory).\n\nNote: No direct conversion; you can apply to positions afterward.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "BufferSprings",
@@ -468,7 +503,8 @@
 "remote": true,
 "contact": "rob@buffersprings.com",
 "source": "directory",
-"description": "About the role\nProgram coordination for military partnerships.\nProgram length: 90-180 days. Format: Remote/virtual.\nHow to apply: email the program contact at rob@buffersprings.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "BufferSprings|Military Partnership & Program Coordinator",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nProgram coordination for military partnerships.\n\nProgram length: 90-180 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at rob@buffersprings.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Idea Entity",
@@ -481,7 +517,8 @@
 "remote": true,
 "contact": "recruiting@ideaentity.com",
 "source": "directory",
-"description": "About the role\nInternship track as business analyst or project/program manager.\nProgram length: 91 - 120 days. Format: Remote/virtual.\nHow to apply: email the program contact at recruiting@ideaentity.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Idea Entity|Business Analyst / Project-Program Manager",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Management analysts (incl. program analysts): about $101,190/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nInternship track as business analyst or project/program manager.\n\nProgram length: 91 - 120 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at recruiting@ideaentity.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Monterey Consultants",
@@ -494,7 +531,8 @@
 "remote": true,
 "contact": "caty.karacia@mcix.com",
 "source": "directory",
-"description": "About the role\nCapture management, opportunity tracking for federal contracts, proposal support, then acquisition support rotation.\nProgram length: 121 - 150 days. Format: Remote/virtual.\nHow to apply: email the program contact at caty.karacia@mcix.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Monterey Consultants|Business Development & Acquisition Support",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found, and I don't have a reliable typical figure for this role. Ask the contact.\n\nAbout the role\nCapture management, opportunity tracking for federal contracts, proposal support, then acquisition support rotation.\n\nProgram length: 121 - 150 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at caty.karacia@mcix.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Veryable",
@@ -507,7 +545,8 @@
 "remote": false,
 "contact": "wwood@veryableops.com",
 "source": "directory",
-"description": "About the role\nSupport local market operations for a manufacturing/distribution labor marketplace startup.\nProgram length: 61 - 90 days. Format: In-person.\nHow to apply: email the program contact at wwood@veryableops.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Veryable|Market Operations",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nSupport local market operations for a manufacturing/distribution labor marketplace startup.\n\nProgram length: 61 - 90 days. Format: In-person.\n\nHow to apply: email the program contact at wwood@veryableops.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Charitable Recruiting (k10)",
@@ -520,7 +559,8 @@
 "remote": false,
 "contact": "timk@tssirecruit.us",
 "source": "directory",
-"description": "About the role\nPlan, direct and coordinate transportation, storage and distribution activities; supervise receiving, storing and shipping.\nProgram length: 91 - 120 days. Format: In-person.\nHow to apply: email the program contact at timk@tssirecruit.us (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Charitable Recruiting (k10)|Warehouse Supervisor OJT",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found, and I don't have a reliable typical figure for this role. Ask the contact.\n\nAbout the role\nPlan, direct and coordinate transportation, storage and distribution activities; supervise receiving, storing and shipping.\n\nProgram length: 91 - 120 days. Format: In-person.\n\nHow to apply: email the program contact at timk@tssirecruit.us (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Love's Travel Stops",
@@ -533,7 +573,8 @@
 "remote": true,
 "contact": "charles.young@loves.com",
 "source": "directory",
-"description": "About the role\nOperations management tracks across Love's locations; also analyst roles.\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at charles.young@loves.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Love's Travel Stops|General Manager / District Manager / Analyst",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for General and operations managers: about $102,950/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nOperations management tracks across Love's locations; also analyst roles.\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at charles.young@loves.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Home Depot",
@@ -546,7 +587,8 @@
 "remote": false,
 "contact": "skillbridge@homedepot.com",
 "source": "directory",
-"description": "About the role\nDistribution-center supply-chain leadership program.\nProgram length: not listed. Format: In-person.\nHow to apply: email the program contact at skillbridge@homedepot.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Home Depot|Supply Chain Management Program (Area Supervisor / Operations Manager)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nDistribution-center supply-chain leadership program.\n\nProgram length: not listed. Format: In-person.\n\nHow to apply: email the program contact at skillbridge@homedepot.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "GE Aerospace",
@@ -559,7 +601,8 @@
 "remote": true,
 "contact": "jennifer.murphy@ge.com",
 "source": "directory",
-"description": "About the role\nSkillBridge internships including supply chain.\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at jennifer.murphy@ge.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "GE Aerospace|Supply Chain internship",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nSkillBridge internships including supply chain.\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at jennifer.murphy@ge.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "DSV",
@@ -572,7 +615,8 @@
 "remote": false,
 "contact": "Steve.Nguyen@DSV.com",
 "source": "directory",
-"description": "About the role\nLearn global supply chain: air, road, sea forwarding, customs, warehouse management, business analysis.\nProgram length: not listed. Format: In-person.\nHow to apply: email the program contact at Steve.Nguyen@DSV.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "DSV|Freight Forwarder / Warehouse Management / Business Analyst",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Management analysts (incl. program analysts): about $101,190/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nLearn global supply chain: air, road, sea forwarding, customs, warehouse management, business analysis.\n\nProgram length: not listed. Format: In-person.\n\nHow to apply: email the program contact at Steve.Nguyen@DSV.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "School of Grit",
@@ -585,7 +629,8 @@
 "remote": true,
 "contact": "info@schoolofgrit.co",
 "source": "directory",
-"description": "About the role\nTrain as a future general manager/operations leader of defense manufacturers in a squad-based program.\nProgram length: not listed. Format: Remote/virtual.\nHow to apply: email the program contact at info@schoolofgrit.co (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "School of Grit|Defense Industrial Base Operator Program",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found, and I don't have a reliable typical figure for this role. Ask the contact.\n\nAbout the role\nTrain as a future general manager/operations leader of defense manufacturers in a squad-based program.\n\nProgram length: not listed. Format: Remote/virtual.\n\nHow to apply: email the program contact at info@schoolofgrit.co (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "VetsinTech",
@@ -598,7 +643,8 @@
 "remote": true,
 "contact": "mpett@vetsintech.co",
 "source": "directory",
-"description": "About the role\nCoordinate cohort logistics: scheduling, instructor and vendor coordination, LMS setup.\nProgram length: 61 - 90 days. Format: Remote/virtual.\nHow to apply: email the program contact at mpett@vetsintech.co (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "VetsinTech|Academy Program Coordinator",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nCoordinate cohort logistics: scheduling, instructor and vendor coordination, LMS setup.\n\nProgram length: 61 - 90 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at mpett@vetsintech.co (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "Labatt Food Service",
@@ -611,7 +657,8 @@
 "remote": false,
 "contact": "kkloesel@labattfood.com",
 "source": "directory",
-"description": "About the role\nHands-on training in every warehouse department, leading to distribution-center management.\nProgram length: More than 180 days. Format: In-person.\nHow to apply: email the program contact at kkloesel@labattfood.com (from the official DoD SkillBridge directory).\nNote: Longer than your 120-day limit; ask if it can be shortened.\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "Labatt Food Service|Operations Manager in Training",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for General and operations managers: about $102,950/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nHands-on training in every warehouse department, leading to distribution-center management.\n\nProgram length: More than 180 days. Format: In-person.\n\nHow to apply: email the program contact at kkloesel@labattfood.com (from the official DoD SkillBridge directory).\n\nNote: Longer than your 120-day limit; ask if it can be shortened.\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "American Microgrid Solutions",
@@ -624,7 +671,8 @@
 "remote": true,
 "contact": "tara.soprano@tenovallc.com",
 "source": "directory",
-"description": "About the role\nContract execution, document control, invoicing and milestone billing.\nProgram length: 91 - 120 days. Format: Remote/virtual.\nHow to apply: email the program contact at tara.soprano@tenovallc.com (from the official DoD SkillBridge directory).\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
+"dirKey": "American Microgrid Solutions|Business Operations Intern",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nContract execution, document control, invoicing and milestone billing.\n\nProgram length: 91 - 120 days. Format: Remote/virtual.\n\nHow to apply: email the program contact at tara.soprano@tenovallc.com (from the official DoD SkillBridge directory).\n\nSource: official DoD SkillBridge directory (skillbridge.mil), Dec 2026. Listed providers are DoD-approved."
 },
 {
 "company": "RTX (Raytheon)",
@@ -635,7 +683,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nSupply Chain Management Specialist SkillBridge supporting Raytheon's Advanced Products & Solutions unit. Posted 2026-10-26. Needs commander approval; Excel/PowerPoint/Power BI.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "RTX (Raytheon)|SkillBridge: Supply Chain Management Specialist",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nSupply Chain Management Specialist SkillBridge supporting Raytheon's Advanced Products & Solutions unit. Posted 2026-10-26. Needs commander approval; Excel/PowerPoint/Power BI.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "RTX",
@@ -646,7 +695,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nLogistics analyst SkillBridge across Collins Aerospace, Pratt & Whitney and Raytheon.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "RTX|SkillBridge: Logistics Analyst",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nLogistics analyst SkillBridge across Collins Aerospace, Pratt & Whitney and Raytheon.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Northrop Grumman",
@@ -657,7 +707,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nNorthrop Grumman Military Internship Program (approved SkillBridge): logistics planner internship, up to 180 days, open to all ranks.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Northrop Grumman|(DoD SkillBridge) Logistics Planner",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nNorthrop Grumman Military Internship Program (approved SkillBridge): logistics planner internship, up to 180 days, open to all ranks.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "GE Aerospace",
@@ -668,7 +719,8 @@
 "sbAuth": null,
 "remote": true,
 "source": "web",
-"description": "About the role\nFor active-duty members eligible to start SkillBridge in 2027; can support any GE Aerospace business unit incl. supply chain.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "GE Aerospace|Military DoD SkillBridge Program - Multiple Positions 2027",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found, and I don't have a reliable typical figure for this role. Ask the contact.\n\nAbout the role\nFor active-duty members eligible to start SkillBridge in 2027; can support any GE Aerospace business unit incl. supply chain.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "SRS Distribution",
@@ -679,7 +731,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nTranslate category and assortment strategy into executable field plans; inventory and margin improvement.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "SRS Distribution|SkillBridge - Supply Chain Fellowship",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nTranslate category and assortment strategy into executable field plans; inventory and margin improvement.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Caterpillar",
@@ -690,7 +743,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nStructured fellowship, usually administered through Hiring Our Heroes, across engineering, manufacturing and supply chain. Last posting's apply-by date was Aug 30, 2026; watch for the 2027 posting.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Caterpillar|SkillBridge Fellowship (Supply Chain, Manufacturing, etc.)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nStructured fellowship, usually administered through Hiring Our Heroes, across engineering, manufacturing and supply chain. Last posting's apply-by date was Aug 30, 2026; watch for the 2027 posting.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Ryder",
@@ -701,7 +755,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\n12-week HOH fellowship in Ryder's Supply Chain Solutions division, managing account operations. Only for HOH-enrolled fellows.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Ryder|Supply Chain Corporate Fellowship (Hiring Our Heroes)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\n12-week HOH fellowship in Ryder's Supply Chain Solutions division, managing account operations. Only for HOH-enrolled fellows.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Deloitte",
@@ -712,7 +767,8 @@
 "sbAuth": null,
 "remote": true,
 "source": "web",
-"description": "About the role\nRemote HOH fellowship in Supply Chain & Network Operations; preferred 2+ years in supply-chain planning or logistics modernization.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Deloitte|HOH Fellowship (12-week Remote) - Enterprise Performance (Supply Chain)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nRemote HOH fellowship in Supply Chain & Network Operations; preferred 2+ years in supply-chain planning or logistics modernization.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "KPMG",
@@ -723,7 +779,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nHiring Our Heroes strategy fellowship in customer & operations consulting.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "KPMG|Senior Associate, Customer & Operations - HOH Strategy Fellowship",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nHiring Our Heroes strategy fellowship in customer & operations consulting.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Dominion Energy",
@@ -734,7 +791,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nSupply chain and logistics functions including materials and service procurement.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Dominion Energy|Military Fellowship Program (SkillBridge) - Supply Management",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found, and I don't have a reliable typical figure for this role. Ask the contact.\n\nAbout the role\nSupply chain and logistics functions including materials and service procurement.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "GDIT",
@@ -745,7 +803,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nEnterprise logistics operations support for an intelligence-community customer.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "GDIT|Logistics Technician Fellow (SkillBridge)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nEnterprise logistics operations support for an intelligence-community customer.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Five and Fly",
@@ -756,7 +815,8 @@
 "sbAuth": null,
 "remote": true,
 "source": "web",
-"description": "About the role\nTailored SkillBridge in operations & logistics or project & program management, with mentorship.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Five and Fly|General DoD SkillBridge (Operations & Logistics)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nTailored SkillBridge in operations & logistics or project & program management, with mentorship.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Rise8",
@@ -767,7 +827,8 @@
 "sbAuth": null,
 "remote": true,
 "source": "web",
-"description": "About the role\n40 hr/wk apprenticeship: federal procurement, proposals and business operations.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Rise8|SkillBridge Intern - Growth (Business Operations)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Business operations specialists: about $80,410/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\n40 hr/wk apprenticeship: federal procurement, proposals and business operations.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Archie Supply",
@@ -778,7 +839,8 @@
 "sbAuth": null,
 "remote": true,
 "source": "web",
-"description": "About the role\nHOH fellowship in sourcing and proposal coordination.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Archie Supply|Sourcing & Proposal Coordinator (HOH Fellowship)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Buyers and purchasing agents: about $75,650/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nHOH fellowship in sourcing and proposal coordination.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Global Medical Response",
@@ -789,7 +851,8 @@
 "sbAuth": null,
 "remote": true,
 "source": "web",
-"description": "About the role\nManage logistics for in-person, virtual and blended training: locations, instructors, rosters, materials.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Global Medical Response|Regional Project Specialist (HOH Fellowship)",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Project management specialists: about $100,750/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nManage logistics for in-person, virtual and blended training: locations, instructors, rosters, materials.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Lockheed Martin",
@@ -800,7 +863,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nSkillBridge internships and fellowships, including logistics and supply chain at Fort Worth (F-35).\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Lockheed Martin|Lockheed Martin Heroes - SkillBridge internships",
+"description": "PAY\nDuring SkillBridge: you keep your full military pay and benefits; the company pays you nothing.\nAfter you're hired: no salary is listed in the listing I found, and I don't have a reliable typical figure for this role. Ask the contact.\n\nAbout the role\nSkillBridge internships and fellowships, including logistics and supply chain at Fort Worth (F-35).\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 },
 {
 "company": "Penske Logistics",
@@ -811,7 +875,8 @@
 "sbAuth": null,
 "remote": false,
 "source": "web",
-"description": "About the role\nFull-time management trainee for veterans: freight, dispatch, warehouse operations, continuous improvement. Start after separation.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
+"dirKey": "Penske Logistics|Military Supply Chain & Logistics Management Trainee",
+"description": "PAY\nAfter you're hired: no salary is listed in the listing I found. Typical pay for Logisticians: about $80,880/yr (U.S. median, BLS May 2024). Ask the contact for the real range.\n\nAbout the role\nFull-time management trainee for veterans: freight, dispatch, warehouse operations, continuous improvement. Start after separation.\nSource: public job posting found Dec 2026 — open the link to confirm it's still accepting applications."
 }
 ]
 }
