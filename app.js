@@ -323,7 +323,8 @@ V.jobs = () => {
   if (q) js = js.filter(j => (j.title + ' ' + j.company + ' ' + j.location).toLowerCase().includes(q));
   js.sort((a, b) => (b.sc?.score ?? -1) - (a.sc?.score ?? -1));
   $('#view').innerHTML = `<div class="chips">${[['all', 'All'], ['sb', 'SkillBridge'], ['civ', 'Civilian'], ['70', '70+'], ['rv', 'Needs review']].map(([v, l]) => `<a class="chip ${k === v ? 'on' : ''}" href="#/jobs?k=${v}">${l}</a>`).join('')}</div>
-  <div class="btns" style="margin-top:0"><button class="btn pri" data-act="addjob">+ Add posting</button><button class="btn" data-act="addsb">+ SkillBridge</button><button class="btn" data-act="search">⟳ Search</button></div>
+  <div class="btns" style="margin-top:0"><button class="btn pri" data-act="addjob">+ Add posting</button><button class="btn" data-act="addsb">+ SkillBridge</button><button class="btn" data-act="search">⟳ Search</button><button class="btn" data-act="dirsync">⟳ Directory</button></div>
+  <div class="dim" style="margin:4px 2px 8px">${js.length} opportunities</div>
   <div class="list">${js.map(jobItem).join('') || '<div class="empty">Nothing here. Paste a posting from LinkedIn, Indeed or a company site — JobPilot scores it instantly.</div>'}</div>
   ${D.jobs.some(j => j.dismissed) ? `<div class="btns"><button class="btn ghost" data-act="undismiss">Show ${D.jobs.filter(j => j.dismissed).length} dismissed</button></div>` : ''}`;
 };
@@ -481,6 +482,7 @@ const A = {
   addco: () => modal('Add company', `${fld('name', 'Company', 'required')}<label class="f">Job board<select class="in" name="ats"><option value="">None — just a link</option><option value="greenhouse">Greenhouse</option><option value="lever">Lever</option></select></label>${fld('slug', 'Board name (from its URL)', 'placeholder="e.g. andurilindustries"')}${fld('url', 'Careers link', 'type="url"')}<div class="dim small">The board name is in the job link: job-boards.greenhouse.io/<b>name</b>/… or jobs.lever.co/<b>name</b>/…</div>`,
     d => { D.companies.unshift({ id: uid(), name: d.name, ats: d.ats || null, slug: d.slug || null, url: d.url }); save(); route(); }, 'Add'),
   search: () => searchAll(),
+  dirsync: () => syncDirectory(true),
   setupcode: () => modal('Paste your setup code', ta('code', 'Paste the setup code from Claude (it starts with jp1. or eyJ). Pasting the whole message is fine.', 'rows="6" required'), d => {
     // The code may arrive wrapped across lines and surrounded by other words: try the longest run of tokens that decodes.
     const tok = d.code.split(/\s+/).filter(Boolean), i0 = tok.findIndex(t => /(jp1\.|eyJ)[\w\-+/=%]{20,}/.test(t));
@@ -566,7 +568,17 @@ function applySetup() {
   importSetup(m[1]).then(() => { toast('Your profile is set up', 'ok'); route(); }).catch(() => toast('Setup link was damaged — use Paste setup code instead', 'err'));
 }
 
-load(); applySetup(); route();
+async function syncDirectory(force) {
+  try {
+    const r = await fetch('directory.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); if (!force && D.settings.dirVersion === d.version) return;
+    let n = 0; for (const j of d.items) if (!findJob(j.company, j.title, j.url)) { addJob(j); n++; }
+    D.settings.dirVersion = d.version; saveNow();
+    if (n || force) { toast(`${n} new SkillBridge & fellowship listing${n === 1 ? '' : 's'} added`, 'ok'); route(); }
+  } catch (e) { if (force) toast('Could not load the opportunity list (' + e.message + ')', 'err'); }
+}
+
+load(); applySetup(); route(); syncDirectory();
 try { navigator.storage?.persist?.(); } catch { }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 if (!window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone && /iPhone|iPad/.test(navigator.userAgent) && !localStorage.getItem('jp.hinted')) {
