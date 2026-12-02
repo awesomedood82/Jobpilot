@@ -40,8 +40,8 @@ const KEY = 'jobpilot.v1';
 let D;
 function load() {
   try { D = JSON.parse(localStorage.getItem(KEY)); } catch { D = null; }
-  if (!D) D = { profile: structuredClone(BLANK_PROFILE), jobs: [], apps: [], events: [], companies: DEFAULT_COMPANIES, settings: { weights: { ...DEFAULT_WEIGHTS }, sbDays: 180, threshold: 70, followDays: 14 }, created: nowIso() };
-  D.settings.weights = { ...DEFAULT_WEIGHTS, ...D.settings.weights };
+  if (!D) D = { profile: structuredClone(BLANK_PROFILE), jobs: [], apps: [], events: [], companies: DEFAULT_COMPANIES, settings: { weights: { ...DEFAULT_WEIGHTS }, sbDays: 180, sbMaxLen: 120, threshold: 70, followDays: 14 }, todos: [], created: nowIso() };
+  D.settings.weights = { ...DEFAULT_WEIGHTS, ...D.settings.weights }; D.settings.sbMaxLen ??= 120; D.todos ??= [];
 }
 let saveT;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { toast('Could not save — storage full? Export a backup.', 'err'); } }, 150); }
@@ -77,6 +77,7 @@ function splitReq(t) {
 }
 const yrs = t => { const v = [...String(t).matchAll(/(\d{1,2})\s*\+?\s*(?:or more\s*)?years?/gi)].map(m => +m[1]).filter(n => n > 0 && n < 25); return v.length ? Math.max(...v) : null; };
 const verified = p => p.experience.flatMap(e => e.bullets.filter(b => b.verified).map(b => ({ ...b, exp: e })));
+function latestStart(p) { const d = parseDay(p.military.separation_date); d.setDate(d.getDate() - (D.settings.sbMaxLen || 120)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function availability(p, sb) {
   if (!p.military.separation_date) return null;
   const d = parseDay(p.military.separation_date); if (sb) d.setDate(d.getDate() - (D.settings.sbDays || 180));
@@ -142,6 +143,7 @@ function scoreJob(j) {
     if (j.sbStart && j.sbEnd && sep) {
       if (j.sbEnd > sep) { v -= .5; notes.push('program ends after your separation date'); }
       if (days(j.sbStart, sep) > D.settings.sbDays) { v -= .4; notes.push(`starts more than ${D.settings.sbDays} days before separation`); }
+      if (days(j.sbStart, j.sbEnd) > D.settings.sbMaxLen) { v -= .3; notes.push(`runs ${days(j.sbStart, j.sbEnd)} days — over your ${D.settings.sbMaxLen}-day limit`); }
       if (notes.length === 0) notes.push('dates fit your window');
     } else { v -= .2; notes.push('program dates unknown'); review.push('Confirm program dates & command approval timeline'); }
     F.skillbridge = Math.max(0, v); R.skillbridge = 'SkillBridge: ' + notes.join('; ') + '. Final eligibility needs your commander\'s approval.';
@@ -298,7 +300,7 @@ V.home = () => {
   const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
   $('#view').innerHTML = `
   <h1>${p.contact.name ? 'Hi, ' + esc(p.contact.name.split(' ')[0]) : 'Welcome'}</h1>
-  <div class="muted">${sep != null ? `<b class="num">${sep}</b> days to separation${sb ? ` · SkillBridge window opens ${fmtDate(sb)}` : ''}` : '<a href="#/profile">Set up your profile</a> to unlock scoring and résumés.'}</div>
+  <div class="muted">${sep != null ? `<b class="num">${sep}</b> days to separation${sb ? ` · SkillBridge can start ${fmtDate(sb)} – ${fmtDate(latestStart(p))}` : ''}` : '<a href="#/profile">Set up your profile</a> to unlock scoring and résumés.'}</div>
   ${!p.contact.name ? `<div class="note">Start by loading your profile: tap <b>Paste setup code</b> (from Claude), or fill it in under More → Profile. Everything stays on this phone.</div><div class="btns"><button class="btn pri" data-act="setupcode">Paste setup code</button></div>` : ''}
   <div class="kpis">
     <a class="kpi" href="#/ready"><div class="l">Awaiting approval</div><div class="v num">${q.length}</div><div class="s">ready for you</div></a>
@@ -308,6 +310,7 @@ V.home = () => {
   </div>
   ${due.length || quiet.length ? `<div class="note warn">${due.length ? `Follow-ups due: ${due.map(a => esc(a.company)).join(', ')}. ` : ''}${quiet.length ? `${quiet.length} application${quiet.length > 1 ? 's have' : ' has'} been quiet ${D.settings.followDays}+ days — open ${quiet.length > 1 ? 'them' : 'it'} to draft a follow-up.` : ''}</div>` : ''}
   ${up.length ? `<h3>Upcoming</h3><div class="list">${up.map(e => `<div class="item" data-ev="${e.id}"><div class="main"><div class="t1">${esc(e.title)}</div><div class="t2">${new Date(e.at).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${e.where ? ' · ' + esc(e.where) : ''}</div></div></div>`).join('')}</div>` : ''}
+  ${D.todos.length ? `<h3>To do</h3><div class="list">${D.todos.map(t => `<label class="item" style="gap:10px"><input type="checkbox" class="chk" data-todo="${t.id}" ${t.done ? 'checked' : ''}><div class="main"><div class="t1" style="white-space:normal;${t.done ? 'text-decoration:line-through;color:var(--t3)' : ''}">${esc(t.text)}</div>${t.due ? `<div class="t2">Due ${fmtDate(t.due)}</div>` : ''}</div></label>`).join('')}</div>` : ''}
   <h3>Best matches</h3><div class="list">${top.map(jobItem).join('') || '<div class="empty">No opportunities yet. Tap <b>Jobs → +</b> to paste a posting, or search connected job boards.</div>'}</div>
   <div class="btns"><button class="btn pri" data-act="addjob">+ Add a job posting</button><button class="btn" data-act="addapp">+ Track an application</button></div>
   <h3>Pipeline</h3><div class="card bars">${STATUSES.filter(s => D.apps.some(a => a.status === s)).map(s => { const n = D.apps.filter(a => a.status === s).length; return `<div class="hb"><span>${esc(s)}</span><div class="tr"><i style="width:${100 * n / D.apps.length}%"></i></div><span class="num">${n}</span></div>`; }).join('') || '<div class="dim">No applications yet.</div>'}</div>`;
@@ -400,7 +403,7 @@ V.scoring = () => {
   const w = D.settings.weights;
   $('#view').innerHTML = `<div class="card"><h2>What matters most</h2><div class="dim small" style="margin-bottom:8px">Relative weights. Missing <i>preferred</i> qualifications only cost a little; missing <i>required</i> ones cost more and are listed.</div>
   ${Object.keys(DEFAULT_WEIGHTS).map(k => `<div class="sl"><span class="muted">${k.replace('_', ' ')}</span><input type="range" min="0" max="30" value="${w[k]}" data-w="${k}"><span class="num" data-wv="${k}">${w[k]}</span></div>`).join('')}</div>
-  <div class="card"><label class="f">SkillBridge: max days before separation a program may start<input class="in" type="number" inputmode="numeric" id="sbd" value="${D.settings.sbDays}"></label><div class="dim small">Default 180 — confirm the current Air Force limit and your unit's approval timeline with your TAP office.</div>
+  <div class="card"><label class="f">SkillBridge: max days before separation a program may start<input class="in" type="number" inputmode="numeric" id="sbd" value="${D.settings.sbDays}"></label><div class="dim small">Last 180 days of service.</div><label class="f" style="margin-top:10px">Max SkillBridge length for your rank (days)<input class="in" type="number" inputmode="numeric" id="sbm" value="${D.settings.sbMaxLen}"></label><div class="dim small">Air Force policy effective 31 Mar 2026: E-1 to E-5 max 120 days, approved by your first field-grade commander. Confirm with your TAP/Education office.</div>
   <label class="f" style="margin-top:10px">Remind me to follow up after (days)<input class="in" type="number" inputmode="numeric" id="fud" value="${D.settings.followDays}"></label></div>
   <div class="btns"><button class="btn" data-act="resetw">Reset</button><button class="btn pri" data-act="savew">Save & re-score</button></div>`;
 };
@@ -435,7 +438,8 @@ function openApp(id) {
     <li>Check the tailored résumé and cover letter below.</li><li>Open the application${safeUrl(a.url) ? '' : ' on the employer\'s site'} and fill it in. Answer work-authorization, veteran, disability, clearance and salary questions yourself.</li><li>When the site confirms it, tap <b>I submitted it</b>.</li></ol>
     <div class="btns">${safeUrl(a.url) ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Open application ↗</a>` : ''}<button class="btn pri" data-submitted="${a.id}">I submitted it</button></div></div>` : ''}
   ${quiet ? `<div class="note warn">Quiet for ${days(a.applied, today())} days — a short follow-up often helps.</div>` : ''}
-  <h3>Documents</h3><div class="btns" style="margin-top:0"><button class="btn" data-doc="resume" data-id="${a.id}">Résumé</button><button class="btn" data-doc="cover" data-id="${a.id}">Cover letter</button><button class="btn" data-doc="follow" data-id="${a.id}">Follow-up email</button></div>
+  <h3>Documents</h3><div class="btns" style="margin-top:0"><button class="btn" data-doc="resume" data-id="${a.id}">Résumé</button><button class="btn" data-doc="cover" data-id="${a.id}">Cover letter</button><button class="btn" data-doc="follow" data-id="${a.id}">Follow-up email</button>${a.outreach ? `<button class="btn" data-doc="outreach" data-id="${a.id}">Outreach email</button>` : ''}</div>
+  ${a.notes ? `<h3>Notes</h3><div class="out">${esc(a.notes)}</div>` : ''}
   ${job ? `<div class="dim small">Tailored to the posting from your verified profile. <a href="#" data-regen="${a.id}">Regenerate</a></div>` : ''}
   <h3>Details</h3><form id="af">${[['applied', 'Applied on', 'date'], ['salary', 'Salary range'], ['url', 'Application / posting link', 'url'], ['recruiter', 'Recruiter'], ['recruiterEmail', 'Recruiter email', 'email'], ['recruiterPhone', 'Recruiter phone', 'tel'], ['follow', 'Follow-up date', 'date']]
     .map(([k, l, t]) => `<label class="f">${l}<input class="in" name="${k}" type="${t || 'text'}" value="${esc(a[k] || '')}"></label>`).join('')}${ta('notes', 'Notes', 'rows="4"', a.notes || '')}<button class="btn full" type="submit">Save details</button></form>
@@ -448,11 +452,11 @@ function openApp(id) {
 function openDoc(a, kind) {
   const job = D.jobs.find(j => j.id === a.jobId) || { company: a.company, title: a.position, description: a.notes || '', skillbridge: a.skillbridge };
   if (kind === 'resume') a.resume = a.resume || resumeText(tailor(job)); if (kind === 'cover') a.cover = a.cover || coverLetter(job); save();
-  const text = kind === 'resume' ? a.resume : kind === 'cover' ? a.cover : followUp(a), title = { resume: 'Résumé', cover: 'Cover letter', follow: 'Follow-up email' }[kind];
+  const text = kind === 'resume' ? a.resume : kind === 'cover' ? a.cover : kind === 'outreach' ? a.outreach : followUp(a), title = { resume: 'Résumé', cover: 'Cover letter', follow: 'Follow-up email', outreach: 'Outreach email' }[kind];
   sheet(`<div class="sh noprint"><div class="tt">${title}<span class="dim">${esc(a.company)} · ${esc(a.position)}</span></div><button class="x" data-close>✕</button></div>
   ${kind === 'follow' && a.recruiterEmail ? `<div class="muted small">To: ${esc(a.recruiterEmail)}</div>` : ''}
-  <div class="btns noprint"><button class="btn pri" data-copy>Copy</button><button class="btn" data-share>Share</button>${kind !== 'follow' ? '<button class="btn" data-print>PDF / Print</button>' : ''}</div>
-  ${kind === 'follow' ? '<div class="dim small noprint">Copy it into your email app. JobPilot never sends anything on its own.</div>' : `<div class="dim small noprint">Edit below if needed — changes are saved with this application.</div>`}
+  <div class="btns noprint"><button class="btn pri" data-copy>Copy</button><button class="btn" data-share>Share</button>${!['follow', 'outreach'].includes(kind) ? '<button class="btn" data-print>PDF / Print</button>' : ''}</div>
+  ${['follow', 'outreach'].includes(kind) ? '<div class="dim small noprint">Copy it into your email app. JobPilot never sends anything on its own.</div>' : `<div class="dim small noprint">Edit below if needed — changes are saved with this application.</div>`}
   <textarea class="in noprint" id="doctext" rows="22" style="font-size:14px">${esc(text)}</textarea><div id="print" hidden></div>`);
   const tx = $('#doctext'); tx.oninput = () => { if (kind !== 'follow') { a[kind] = tx.value; save(); } };
   $('[data-copy]').onclick = () => copy(tx.value); $('[data-share]').onclick = () => share(tx.value, title);
@@ -477,14 +481,14 @@ const A = {
   addco: () => modal('Add company', `${fld('name', 'Company', 'required')}<label class="f">Job board<select class="in" name="ats"><option value="">None — just a link</option><option value="greenhouse">Greenhouse</option><option value="lever">Lever</option></select></label>${fld('slug', 'Board name (from its URL)', 'placeholder="e.g. andurilindustries"')}${fld('url', 'Careers link', 'type="url"')}<div class="dim small">The board name is in the job link: job-boards.greenhouse.io/<b>name</b>/… or jobs.lever.co/<b>name</b>/…</div>`,
     d => { D.companies.unshift({ id: uid(), name: d.name, ats: d.ats || null, slug: d.slug || null, url: d.url }); save(); route(); }, 'Add'),
   search: () => searchAll(),
-  setupcode: () => modal('Paste your setup code', ta('code', 'Paste the setup code from Claude (it starts with eyJ). Pasting the whole message is fine.', 'rows="6" required'), d => {
+  setupcode: () => modal('Paste your setup code', ta('code', 'Paste the setup code from Claude (it starts with jp1. or eyJ). Pasting the whole message is fine.', 'rows="6" required'), d => {
     // The code may arrive wrapped across lines and surrounded by other words: try the longest run of tokens that decodes.
-    const tok = d.code.split(/\s+/).filter(Boolean), i0 = tok.findIndex(t => /eyJ[\w\-+/=%]{20,}/.test(t));
+    const tok = d.code.split(/\s+/).filter(Boolean), i0 = tok.findIndex(t => /(jp1\.|eyJ)[\w\-+/=%]{20,}/.test(t));
     if (i0 < 0) { toast('No setup code found in that text', 'err'); return false; }
-    tok[i0] = tok[i0].slice(tok[i0].indexOf('eyJ'));
-    for (let n = tok.length - i0; n >= 1; n--) { const c = tok.slice(i0, i0 + n).join('').replace(/[^\w\-+/=%]+$/, '');
-      try { JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g, '+').replace(/_/g, '/'))))); importSetup(c); toast('Your profile is set up', 'ok'); go('home'); route(); return; } catch { } }
-    toast('That code is damaged — copy it again', 'err'); return false; }, 'Import'),
+    const m0 = tok[i0].search(/jp1\.|eyJ/); tok[i0] = tok[i0].slice(m0);
+    (async () => { for (let n = tok.length - i0; n >= 1; n--) { const c = tok.slice(i0, i0 + n).join('').replace(/[^\w\-+/=%.]+$/, '');
+      try { await decodeSetup(c); await importSetup(c); toast('Imported into JobPilot', 'ok'); go('home'); route(); return; } catch { } }
+      toast('That code is damaged — copy it again', 'err'); })(); }, 'Import'),
   undismiss: () => { D.jobs.forEach(j => j.dismissed = false); save(); route(); },
   addbullet: () => { collectProfile(); D.profile.experience[0].bullets.push({ text: 'New bullet — edit me', verified: false }); save(); V.profile(); },
   importres: () => modal('Paste your résumé', ta('text', 'Bullet lines (•, -, *) come in as unverified bullets. Tick the accurate ones.', 'rows="12" required'), d => {
@@ -492,7 +496,7 @@ const A = {
     const em = d.text.match(/[\w.+-]+@[\w-]+\.[\w.]+/), ph = d.text.match(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/); if (em && !p.contact.email) p.contact.email = em[0]; if (ph && !p.contact.phone) p.contact.phone = ph[0];
     const bl = d.text.split('\n').filter(l => /^\s*[•\-*–·]\s+\S/.test(l)).map(l => l.replace(/^[\s•\-*–·]+/, '').trim()).filter(t => !ex.has(t));
     p.experience[0].bullets.push(...bl.map(text => ({ text, verified: false }))); save(); V.profile(); toast(`${bl.length} bullets imported — tick the accurate ones`, 'ok'); }, 'Import'),
-  savew: () => { $$('[data-w]').forEach(i => D.settings.weights[i.dataset.w] = +i.value); D.settings.sbDays = +$('#sbd').value || 180; D.settings.followDays = +$('#fud').value || 14; rescoreAll(); toast('Saved · all jobs re-scored', 'ok'); },
+  savew: () => { $$('[data-w]').forEach(i => D.settings.weights[i.dataset.w] = +i.value); D.settings.sbDays = +$('#sbd').value || 180; D.settings.sbMaxLen = +$('#sbm').value || 120; D.settings.followDays = +$('#fud').value || 14; rescoreAll(); toast('Saved · all jobs re-scored', 'ok'); },
   resetw: () => { D.settings.weights = { ...DEFAULT_WEIGHTS }; save(); V.scoring(); },
   export: () => { const cols = ['company', 'position', 'status', 'location', 'salary', 'applied', 'score', 'url', 'recruiter', 'recruiterEmail', 'follow', 'notes'];
     const csv = [cols.join(','), ...D.apps.map(a => cols.map(c => `"${String(a[c] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n'); shareFile(csv, 'jobpilot-applications.csv', 'text/csv'); },
@@ -530,22 +534,35 @@ document.addEventListener('click', e => {
     modal('Edit job', `${fld('company', 'Company', `required value="${esc(j.company)}"`)}${fld('title', 'Title', `required value="${esc(j.title)}"`)}${fld('location', 'Location', `value="${esc(j.location || '')}"`)}${fld('url', 'Link', `type="url" value="${esc(j.url || '')}"`)}<div class="two">${fld('salary_min', 'Salary min', `type="number" value="${esc(j.salary_min || '')}"`)}${fld('salary_max', 'Salary max', `type="number" value="${esc(j.salary_max || '')}"`)}</div>${ta('description', 'Posting', 'rows="8"', j.description || '')}`,
       d => { Object.assign(j, d, { salary_min: +d.salary_min || null, salary_max: +d.salary_max || null }); j.sc = scoreJob(j); save(); openJob(j.id); route(); }); return; }
 });
+document.addEventListener('change', e => { const t = e.target.closest?.('[data-todo]'); if (t) { const x = D.todos.find(y => y.id === t.dataset.todo); x.done = t.checked; save(); V.home(); } });
 document.addEventListener('input', e => { if (e.target.dataset.w) $(`[data-wv="${e.target.dataset.w}"]`).textContent = e.target.value; });
 
 /* ---------------- one-time private setup link: #setup=<base64 json> (never sent to any server) ---------------- */
-function importSetup(code) {
-    const s = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(code).replace(/-/g, '+').replace(/_/g, '/')))));
-    if (!s.profile && !s.apps) throw new Error('Not a setup code');
-    if (s.profile) D.profile = { ...structuredClone(BLANK_PROFILE), ...s.profile };
-    (s.apps || []).forEach(a => { if (!findApp(a.company, a.position)) addApp(a, a.evidence || 'Imported from setup'); });
+async function decodeSetup(code) {
+  code = decodeURIComponent(code).trim();
+  const z = code.startsWith('jp1.'); if (z) code = code.slice(4);
+  const bin = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const txt = z ? await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(bin);
+  return JSON.parse(txt);
+}
+async function importSetup(code) {
+    const s = await decodeSetup(code);
+    if (!s.profile && !s.apps && !s.jobs) throw new Error('Not a setup code');
+    if (s.profile && (s.replaceProfile || !D.profile.contact.name)) D.profile = { ...structuredClone(BLANK_PROFILE), ...s.profile };
+    if (s.settings) Object.assign(D.settings, s.settings);
     (s.jobs || []).forEach(j => { if (!findJob(j.company, j.title, j.url)) addJob(j); });
+    (s.apps || []).forEach(a => {
+      const ex = findApp(a.company, a.position);
+      if (!ex) { const job = a.jobTitle ? findJob(a.company, a.jobTitle) : null; const n = addApp({ ...a, jobId: job?.id, score: job?.sc?.score }, a.evidence || 'Imported from setup'); delete n.jobTitle; delete n.evidence; }
+      else { for (const k of ['notes', 'resume', 'cover', 'outreach', 'url', 'follow']) if (a[k] && !ex[k]) ex[k] = a[k]; }
+    });
+    (s.todos || []).forEach(t => { if (!D.todos.some(x => x.text === t.text)) D.todos.push({ id: uid(), done: false, ...t }); });
     rescoreAll(); saveNow();
 }
 function applySetup() {
-  const m = location.hash.match(/^#setup=([\w\-+/=%]+)/); if (!m) return;
-  try { importSetup(m[1]); toast('Your profile is set up', 'ok'); }
-  catch { toast('Setup link was damaged — use Paste setup code instead', 'err'); }
+  const m = location.hash.match(/^#setup=([\w\-+/=%.]+)/); if (!m) return;
   history.replaceState(null, '', location.pathname + '#/home');
+  importSetup(m[1]).then(() => { toast('Your profile is set up', 'ok'); route(); }).catch(() => toast('Setup link was damaged — use Paste setup code instead', 'err'));
 }
 
 load(); applySetup(); route();
