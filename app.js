@@ -550,6 +550,7 @@ async function importSetup(code) {
     if (!s.profile && !s.apps && !s.jobs) throw new Error('Not a setup code');
     if (s.profile && (s.replaceProfile || !D.profile.contact.name)) D.profile = { ...structuredClone(BLANK_PROFILE), ...s.profile };
     if (s.settings) Object.assign(D.settings, s.settings);
+    if (s.prefs) Object.assign(D.profile.prefs, s.prefs);
     (s.jobs || []).forEach(j => { if (!findJob(j.company, j.title, j.url)) addJob(j); });
     (s.apps || []).forEach(a => {
       const ex = findApp(a.company, a.position);
