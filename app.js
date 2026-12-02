@@ -345,6 +345,7 @@ V.home = () => {
   const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
   $('#view').innerHTML = `
   <h1>${p.contact.name ? 'Hi, ' + esc(p.contact.name.split(' ')[0]) : 'Welcome'}</h1>
+  ${q.filter(a => a.applyEmail).length ? `<a class="card" href="#/ready" style="display:block;margin:12px 0;border-color:var(--acc);text-decoration:none;color:inherit"><h2 style="margin:0">✉ ${q.filter(a => a.applyEmail).length} applications ready to send</h2><div class="muted small">Written and waiting for you. Tap to review and hit Send →</div></a>` : ''}
   <div class="muted">${sep != null ? `<b class="num">${sep}</b> days to separation${sb ? ` · SkillBridge can start ${fmtDate(sb)} – ${fmtDate(latestStart(p))}` : ''}` : '<a href="#/profile">Set up your profile</a> to unlock scoring and résumés.'}</div>
   ${!p.contact.name ? `<div class="note">Start by loading your profile: tap <b>Paste setup code</b> (from Claude), or fill it in under More → Profile. Everything stays on this phone.</div><div class="btns"><button class="btn pri" data-act="setupcode">Paste setup code</button></div>` : ''}
   <div class="kpis">
