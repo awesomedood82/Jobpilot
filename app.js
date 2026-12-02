@@ -247,7 +247,52 @@ function setStatus(app, s, ev) {
 function prepare(job) {
   const app = addApp({ jobId: job.id, company: job.company, position: job.title, location: job.location, url: job.url, score: job.sc?.score, status: 'Awaiting Approval',
     salary: money(job.salary_min, job.salary_max), skillbridge: !!job.skillbridge }, 'Prepared from opportunity');
-  app.resume = resumeText(tailor(job)); app.cover = coverLetter(job); save(); return app;
+  app.resume = resumeText(tailor(job)); app.cover = coverLetter(job); emailize(app, job); save(); return app;
+}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function emailize(app, job) {
+  if (!job || !EMAIL_RE.test(job.contact || '')) return;
+  const p = D.profile, c = p.contact, m = p.military, sb = job.skillbridge;
+  app.applyEmail = job.contact;
+  app.emailSubject = `${sb ? 'SkillBridge application' : 'Application'}: ${job.title} — ${c.name || 'Applicant'}`;
+  const start = sb && m.separation_date ? latestStart(p) : '';
+  app.emailBody = [`Hello ${job.company} team,`,
+    `I'm ${c.name}, serving as a ${m.afsc_title || 'logistics'} specialist in the ${m.branch || 'U.S. Air Force'}, and I'd like to apply for your ${job.title} ${sb ? 'SkillBridge opportunity' : 'position'}.` +
+    (sb ? ` ${m.separation_date ? `My separation date is ${fmtDate(m.separation_date)}, so I could start SkillBridge as early as ${fmtDate(start)}. ` : ''}My participation is subject to my command's approval.` : ''),
+    `My résumé is attached and my cover letter is below. Could you let me know the next steps and the next available start date?`,
+    `Thank you,\n${[c.name, c.phone, c.email].filter(Boolean).join('\n')}`, '———', app.cover].join('\n\n');
+}
+/* résumé PDF kept on this phone (IndexedDB) for email applications */
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('jobpilot-files', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function fileGet(k) { const db = await idb(); return new Promise(res => { const q = db.transaction('f').objectStore('f').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }
+async function filePut(k, v) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('f', 'readwrite'); t.objectStore('f').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+function pickResume() {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/pdf';
+  i.onchange = async () => { const f = i.files[0]; if (!f) return; await filePut('resume', { name: f.name, type: f.type || 'application/pdf', data: await f.arrayBuffer() }); D.settings.resumeName = f.name; saveNow(); toast('Résumé saved on this phone', 'ok'); route(); };
+  i.click();
+}
+async function sendApp(a, how) {
+  const mailto = `mailto:${encodeURIComponent(a.applyEmail)}?subject=${encodeURIComponent(a.emailSubject)}&body=${encodeURIComponent(a.emailBody)}`;
+  const r = how === 'share' ? await fileGet('resume') : null;
+  if (r) {
+    const file = new File([r.data], r.name, { type: r.type });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.clipboard.writeText(a.applyEmail); } catch { }
+      toast('Address copied — paste it into To:', 'ok');
+      try { await navigator.share({ files: [file], title: a.emailSubject, text: a.emailBody }); } catch { return; }
+      return askSent(a);
+    }
+  }
+  location.href = mailto; setTimeout(() => askSent(a), 1500);
+}
+function askSent(a) {
+  modal('Did the email send?', `<div class="muted">Only tap Yes if you pressed Send in Mail.</div>`, () => { setStatus(a, 'Submitted', `Emailed to ${a.applyEmail}`); a.applied = a.applied || today(); save(); toast('Marked submitted · follow-up date set', 'ok'); route(); openApp(a.id); }, 'Yes, it sent');
+}
+function prepareBatch(n = 10) {
+  const taken = new Set(D.apps.map(a => a.jobId));
+  const js = D.jobs.filter(j => !j.dismissed && !taken.has(j.id) && EMAIL_RE.test(j.contact || '')).sort((a, b) => (b.sc?.score ?? 0) - (a.sc?.score ?? 0)).slice(0, n);
+  js.forEach(j => { try { prepare(j); } catch { } });
+  toast(`${js.length} email application${js.length === 1 ? '' : 's'} ready to review`, 'ok'); route();
 }
 
 /* ---------------- UI plumbing ---------------- */
@@ -330,9 +375,13 @@ V.jobs = () => {
 };
 
 V.ready = () => {
-  const q = D.apps.filter(a => a.status === 'Awaiting Approval' || a.status === 'Preparing Application');
-  $('#view').innerHTML = `<div class="note">Nothing is sent anywhere until you apply on the employer's site. Open each one, check the tailored résumé, answer the sensitive questions yourself, then mark it submitted.</div>
-  <div class="list">${q.map(appItem).join('') || '<div class="empty">Queue is empty. Open a job and tap <b>Prepare application</b>.</div>'}</div>`;
+  const q = D.apps.filter(a => a.status === 'Awaiting Approval' || a.status === 'Preparing Application').sort((x, y) => (y.score ?? 0) - (x.score ?? 0));
+  const em = q.filter(a => a.applyEmail).length, left = D.jobs.filter(j => !j.dismissed && EMAIL_RE.test(j.contact || '') && !D.apps.some(a => a.jobId === j.id)).length;
+  $('#view').innerHTML = `<div class="card"><h2>Résumé PDF</h2><div class="muted small">${D.settings.resumeName ? '✓ ' + esc(D.settings.resumeName) + ' — attached to email applications' : 'Pick your résumé PDF once so it can be attached to every email application.'}</div>
+  <div class="btns"><button class="btn ${D.settings.resumeName ? '' : 'pri'}" data-act="pickresume">${D.settings.resumeName ? 'Replace' : 'Choose résumé PDF'}</button></div></div>
+  <div class="btns"><button class="btn pri" data-act="prepbatch">Prepare next 10 email applications</button></div>
+  <div class="dim small" style="margin:0 2px 10px">${left} listings apply by email. I write the email + cover letter for each; you read it and hit Send. Nothing goes out without you.</div>
+  <div class="list">${q.map(a => appItem(a).replace('</div></div>', (a.applyEmail ? ' · ✉ email' : '') + '</div></div>')).join('') || '<div class="empty">Queue is empty. Tap <b>Prepare next 10</b>, or open a job and tap <b>Prepare application</b>.</div>'}</div>`;
 };
 
 V.apps = () => {
@@ -435,7 +484,12 @@ function openApp(id) {
   sheet(`<div class="sh"><div class="tt">${esc(a.position)}<span class="dim">${esc(a.company)}${a.location ? ' · ' + esc(a.location) : ''}</span></div>${score(a.score)}<button class="x" data-close>✕</button></div>
   <label class="f">Status<select class="in" id="stsel">${STATUSES.map(s => `<option ${s === a.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
   <div class="dim small">Last confirmed ${ago(a.verified)}. Statuses change only when you confirm them.</div>
-  ${a.status === 'Awaiting Approval' ? `<div class="card" style="margin-top:12px;border-color:var(--acc)"><h2>Ready to apply</h2><ol class="muted" style="padding-left:18px;margin:0 0 8px">
+  ${a.status === 'Awaiting Approval' && a.applyEmail ? `<div class="card" style="margin-top:12px;border-color:var(--acc)"><h2>Ready to send</h2>
+    <div class="muted small">To: <b>${esc(a.applyEmail)}</b><br>Subject: ${esc(a.emailSubject)}</div>
+    <textarea class="in" id="ebody" rows="12" style="font-size:14px;margin-top:8px">${esc(a.emailBody)}</textarea>
+    <div class="btns">${D.settings.resumeName ? `<button class="btn pri" data-send="share" data-id="${a.id}">✉ Send with résumé</button><button class="btn" data-send="mail" data-id="${a.id}">Open in Mail</button>` : `<button class="btn pri" data-send="mail" data-id="${a.id}">✉ Open in Mail</button><button class="btn" data-act="pickresume">Add résumé PDF</button>`}</div>
+    <div class="dim small">${D.settings.resumeName ? '“Send with résumé” opens the share sheet with your PDF attached — pick Mail and paste the address (already copied). “Open in Mail” fills in To and Subject; attach the résumé from Files.' : 'Mail opens with everything filled in. Tap the attachment icon to add your résumé.'} SkillBridge still needs your commander's approval before you start.</div></div>` :
+  a.status === 'Awaiting Approval' ? `<div class="card" style="margin-top:12px;border-color:var(--acc)"><h2>Ready to apply</h2><ol class="muted" style="padding-left:18px;margin:0 0 8px">
     <li>Check the tailored résumé and cover letter below.</li><li>Open the application${safeUrl(a.url) ? '' : ' on the employer\'s site'} and fill it in. Answer work-authorization, veteran, disability, clearance and salary questions yourself.</li><li>When the site confirms it, tap <b>I submitted it</b>.</li></ol>
     <div class="btns">${safeUrl(a.url) ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Open application ↗</a>` : ''}<button class="btn pri" data-submitted="${a.id}">I submitted it</button></div></div>` : ''}
   ${quiet ? `<div class="note warn">Quiet for ${days(a.applied, today())} days — a short follow-up often helps.</div>` : ''}
@@ -448,6 +502,7 @@ function openApp(id) {
   <div class="btns"><button class="btn" data-act="addevent" data-app="${a.id}">+ Interview</button>${job ? `<button class="btn" data-openjob="${job.id}">View posting</button>` : ''}<button class="btn ghost danger" data-delapp="${a.id}">Delete</button></div>`);
   $('#stsel').onchange = e => { const s = e.target.value; e.target.value = a.status;
     modal(`Change to “${esc(s)}”?`, fld('ev', 'What confirms it? (portal, email, call…)', 'required'), d => { setStatus(a, s, d.ev); toast('Status updated', 'ok'); openApp(a.id); route(); }, 'Confirm'); };
+  const eb = $('#ebody'); if (eb) eb.oninput = () => { a.emailBody = eb.value; save(); };
   $('#af').onsubmit = e => { e.preventDefault(); Object.assign(a, Object.fromEntries(new FormData(e.target))); a.updated = nowIso(); save(); toast('Saved', 'ok'); };
 }
 function openDoc(a, kind) {
@@ -483,6 +538,8 @@ const A = {
     d => { D.companies.unshift({ id: uid(), name: d.name, ats: d.ats || null, slug: d.slug || null, url: d.url }); save(); route(); }, 'Add'),
   search: () => searchAll(),
   dirsync: () => syncDirectory(true),
+  pickresume: () => pickResume(),
+  prepbatch: () => prepareBatch(10),
   setupcode: () => modal('Paste your setup code', ta('code', 'Paste the setup code from Claude (it starts with jp1. or eyJ). Pasting the whole message is fine.', 'rows="6" required'), d => {
     // The code may arrive wrapped across lines and surrounded by other words: try the longest run of tokens that decodes.
     const tok = d.code.split(/\s+/).filter(Boolean), i0 = tok.findIndex(t => /(jp1\.|eyJ)[\w\-+/=%]{20,}/.test(t));
@@ -522,9 +579,10 @@ document.addEventListener('click', e => {
   if ((el = g('[data-job]')) || (el = g('[data-openjob]'))) { openJob(el.dataset.job || el.dataset.openjob); return; }
   if ((el = g('[data-app]')) || (el = g('[data-openapp]'))) { openApp(el.dataset.app || el.dataset.openapp); return; }
   if ((el = g('[data-prep]'))) { try { const a = prepare(D.jobs.find(j => j.id === el.dataset.prep)); toast('Prepared — résumé & cover letter tailored', 'ok'); route(); openApp(a.id); } catch (err) { toast(err.message, 'err'); } return; }
+  if ((el = g('[data-send]'))) { const a = D.apps.find(x => x.id === el.dataset.id); sendApp(a, el.dataset.send); return; }
   if ((el = g('[data-submitted]'))) { const a = D.apps.find(x => x.id === el.dataset.submitted); modal('Mark as submitted?', fld('ev', 'Confirmation (number, email subject, or “site confirmed”)', 'required'), d => { setStatus(a, 'Submitted', d.ev); toast('Marked submitted', 'ok'); openApp(a.id); route(); }, 'Mark submitted'); return; }
   if ((el = g('[data-doc]'))) { openDoc(D.apps.find(x => x.id === el.dataset.id), el.dataset.doc); return; }
-  if ((el = g('[data-regen]'))) { e.preventDefault(); const a = D.apps.find(x => x.id === el.dataset.regen); delete a.resume; delete a.cover; save(); toast('Will regenerate from your current profile', 'ok'); return; }
+  if ((el = g('[data-regen]'))) { e.preventDefault(); const a = D.apps.find(x => x.id === el.dataset.regen); delete a.resume; const jj = D.jobs.find(j => j.id === a.jobId); a.cover = jj ? coverLetter(jj) : a.cover; if (jj) emailize(a, jj); save(); toast('Regenerated from your current profile', 'ok'); openApp(a.id); return; }
   if ((el = g('[data-dismiss]'))) { const j = D.jobs.find(x => x.id === el.dataset.dismiss); j.dismissed = !j.dismissed; save(); closeSheet(); route(); return; }
   if ((el = g('[data-deljob]'))) { const id = el.dataset.deljob; modal('Delete this job?', '', () => { D.jobs = D.jobs.filter(j => j.id !== id); save(); closeSheet(); route(); }, 'Delete', true); return; }
   if ((el = g('[data-delapp]'))) { const id = el.dataset.delapp; modal('Delete this application and its history?', '', () => { D.apps = D.apps.filter(a => a.id !== id); D.events = D.events.filter(v => v.appId !== id); save(); closeSheet(); route(); }, 'Delete', true); return; }
