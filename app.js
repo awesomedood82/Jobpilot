@@ -288,11 +288,11 @@ async function sendApp(a, how) {
 function askSent(a) {
   modal('Did the email send?', `<div class="muted">Only tap Yes if you pressed Send in Mail.</div>`, () => { setStatus(a, 'Submitted', `Emailed to ${a.applyEmail}`); a.applied = a.applied || today(); save(); toast('Marked submitted · follow-up date set', 'ok'); route(); openApp(a.id); }, 'Yes, it sent');
 }
-function prepareBatch(n = 10) {
+function prepareBatch(n = 10, quiet) {
   const taken = new Set(D.apps.map(a => a.jobId));
   const js = D.jobs.filter(j => !j.dismissed && !taken.has(j.id) && EMAIL_RE.test(j.contact || '')).sort((a, b) => (b.sc?.score ?? 0) - (a.sc?.score ?? 0)).slice(0, n);
   js.forEach(j => { try { prepare(j); } catch { } });
-  toast(`${js.length} email application${js.length === 1 ? '' : 's'} ready to review`, 'ok'); route();
+  if (!quiet) toast(`${js.length} email application${js.length === 1 ? '' : 's'} ready to review`, 'ok'); route();
 }
 
 /* ---------------- UI plumbing ---------------- */
@@ -379,9 +379,10 @@ V.ready = () => {
   const em = q.filter(a => a.applyEmail).length, left = D.jobs.filter(j => !j.dismissed && EMAIL_RE.test(j.contact || '') && !D.apps.some(a => a.jobId === j.id)).length;
   $('#view').innerHTML = `<div class="card"><h2>Résumé PDF</h2><div class="muted small">${D.settings.resumeName ? '✓ ' + esc(D.settings.resumeName) + ' — attached to email applications' : 'Pick your résumé PDF once so it can be attached to every email application.'}</div>
   <div class="btns"><button class="btn ${D.settings.resumeName ? '' : 'pri'}" data-act="pickresume">${D.settings.resumeName ? 'Replace' : 'Choose résumé PDF'}</button></div></div>
-  <div class="btns"><button class="btn pri" data-act="prepbatch">Prepare next 10 email applications</button></div>
-  <div class="dim small" style="margin:0 2px 10px">${left} listings apply by email. I write the email + cover letter for each; you read it and hit Send. Nothing goes out without you.</div>
-  <div class="list">${q.map(a => appItem(a).replace('</div></div>', (a.applyEmail ? ' · ✉ email' : '') + '</div></div>')).join('') || '<div class="empty">Queue is empty. Tap <b>Prepare next 10</b>, or open a job and tap <b>Prepare application</b>.</div>'}</div>`;
+  <div class="btns">${left ? `<button class="btn pri" data-act="prepbatch">Prepare ${Math.min(left, 999)} more email application${left === 1 ? '' : 's'}</button>` : ''}</div>
+  <h3>✉ Ready to send by email · ${em}</h3><div class="dim small" style="margin:0 2px 8px">Each one has the email and cover letter written. Open it, read it, hit Send.</div>
+  <div class="list">${q.filter(a => a.applyEmail).map(a => appItem(a).replace('</div></div>', ' · ' + esc(a.applyEmail) + '</div></div>')).join('') || '<div class="empty">Nothing here yet.</div>'}</div>
+  ${q.some(a => !a.applyEmail) ? `<h3>Apply on the company site · ${q.length - em}</h3><div class="list">${q.filter(a => !a.applyEmail).map(appItem).join('')}</div>` : ''}`;
 };
 
 V.apps = () => {
@@ -539,7 +540,7 @@ const A = {
   search: () => searchAll(),
   dirsync: () => syncDirectory(true),
   pickresume: () => pickResume(),
-  prepbatch: () => prepareBatch(10),
+  prepbatch: () => prepareBatch(999),
   setupcode: () => modal('Paste your setup code', ta('code', 'Paste the setup code from Claude (it starts with jp1. or eyJ). Pasting the whole message is fine.', 'rows="6" required'), d => {
     // The code may arrive wrapped across lines and surrounded by other words: try the longest run of tokens that decodes.
     const tok = d.code.split(/\s+/).filter(Boolean), i0 = tok.findIndex(t => /(jp1\.|eyJ)[\w\-+/=%]{20,}/.test(t));
@@ -638,7 +639,12 @@ async function syncDirectory(force) {
   } catch (e) { if (force) toast('Could not load the opportunity list (' + e.message + ')', 'err'); }
 }
 
-load(); applySetup(); route(); syncDirectory();
+function autoPrep() {
+  if (D.settings.emailQueueV1 || !D.profile.contact.name) return;
+  const before = D.apps.length; prepareBatch(999, true); D.settings.emailQueueV1 = true; saveNow();
+  const n = D.apps.length - before; if (n) toast(`${n} email applications are ready in Approve`, 'ok');
+}
+load(); applySetup(); route(); syncDirectory().then(autoPrep);
 try { navigator.storage?.persist?.(); } catch { }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 if (!window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone && /iPhone|iPad/.test(navigator.userAgent) && !localStorage.getItem('jp.hinted')) {
